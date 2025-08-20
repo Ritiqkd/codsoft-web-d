@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Calculator</title>
+  <style>
+    *{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',sans-serif}
+    body{height:100vh;display:flex;align-items:center;justify-content:center;background:#e0e0e0}
+    .calc{background:#222;padding:1rem;border-radius:12px;box-shadow:0 10px 25px rgba(0,0,0,.3)}
+    #display{background:#000;color:#0f0;font-size:2rem;text-align:right;padding:.5rem;margin-bottom:.5rem;border-radius:6px;min-height:50px}
+    .keys{display:grid;grid-template-columns:repeat(4,70px);gap:.5rem}
+    button{background:#333;color:#fff;border:none;border-radius:6px;font-size:1.3rem;padding:.8rem;cursor:pointer;transition:.2s}
+    button:hover{background:#555}
+    .equal{grid-column:span 2;background:#0a84ff}
+    .equal:hover{background:#006edc}
+  </style>
+</head>
+<body>
+  <div class="calc">
+    <div id="display">0</div>
+    <div class="keys">
+      <button onclick="press('AC')">AC</button>
+      <button onclick="press('DEL')">⌫</button>
+      <button onclick="press('%')">%</button>
+      <button onclick="press('/')">/</button>
+
+      <button onclick="press('7')">7</button>
+      <button onclick="press('8')">8</button>
+      <button onclick="press('9')">9</button>
+      <button onclick="press('*')">×</button>
+
+      <button onclick="press('4')">4</button>
+      <button onclick="press('5')">5</button>
+      <button onclick="press('6')">6</button>
+      <button onclick="press('-')">−</button>
+
+      <button onclick="press('1')">1</button>
+      <button onclick="press('2')">2</button>
+      <button onclick="press('3')">3</button>
+      <button onclick="press('+')">+</button>
+
+      <button onclick="press('0')">0</button>
+      <button onclick="press('.')">.</button>
+      <button class="equal" onclick="press('=')">=</button>
+    </div>
+  </div>
+
+  <script>
+    const d=document.getElementById('display');
+    let current='0';
+    function press(val){
+      if(val==='AC'){current='0';}
+      else if(val==='DEL'){current=current.slice(0,-1)||'0';}
+      else if(val==='='){
+        try{current=String(eval(current))}catch(e){current='Error';}
+      }else{
+        current=(current==='0'||current==='Error')?val:current+val;
+      }
+      d.textContent=current;
+    }
+  </script>
+</body>
+</html>
+
+
